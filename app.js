@@ -90,6 +90,8 @@
 
     root.innerHTML = `
       <div class="em-progress-bar" id="em-progress" aria-hidden="true"></div>
+      <div class="em-edge-fade em-edge-top" aria-hidden="true"></div>
+      <div class="em-edge-fade em-edge-bottom" aria-hidden="true"></div>
       <div class="em-ambient-orb orb-a" aria-hidden="true"></div>
       <div class="em-ambient-orb orb-b" aria-hidden="true"></div>
 
@@ -182,9 +184,9 @@
             </section>
 
             <!-- About Me -->
-            <section id="em-about" class="em-section em-reveal">
+            <section id="em-about" class="em-section">
               <div class="em-about-grid">
-                <div class="em-avatar-col">
+                <div class="em-avatar-col em-reveal">
                   <div class="em-portrait-card">
                     <img
                       class="em-portrait-img"
@@ -204,7 +206,7 @@
                   </div>
                 </div>
 
-                <div>
+                <div class="em-reveal" style="--delay:80ms;">
                   <div class="em-about-eyebrow">About me</div>
                   <h2 class="em-about-headline">
                     ${esc(p.aboutHeadlineBefore)} <span>${esc(p.aboutHighlight)}</span> ${esc(p.aboutHeadlineAfter)}
@@ -228,13 +230,13 @@
             </section>
 
             <!-- Experience -->
-            <section id="em-experience" class="em-section em-reveal">
-              <h2 class="em-sec-title">Work Experience</h2>
+            <section id="em-experience" class="em-section">
+              <h2 class="em-sec-title em-reveal">Work Experience</h2>
               <div class="em-exp-list">
                 ${data.experience
                   .map(
                     (job, i) => `
-                  <article class="em-exp-card em-spot-card em-reveal" style="--delay:${i * 90}ms;">
+                  <article class="em-exp-card em-spot-card em-reveal" style="--delay:${i * 75}ms;">
                     <div class="em-exp-top">
                       <h3>${esc(job.role)} · <span>${esc(job.company)}</span></h3>
                       <span class="em-exp-period">${esc(job.period)} · ${esc(job.location)}</span>
@@ -252,13 +254,13 @@
             </section>
 
             <!-- Education -->
-            <section id="em-education" class="em-section em-reveal">
-              <h2 class="em-sec-title">Education</h2>
+            <section id="em-education" class="em-section">
+              <h2 class="em-sec-title em-reveal">Education</h2>
               <div class="em-exp-list">
                 ${data.education
                   .map(
                     (ed, i) => `
-                  <article class="em-exp-card em-spot-card em-reveal" style="--delay:${i * 90}ms;">
+                  <article class="em-exp-card em-spot-card em-reveal" style="--delay:${i * 75}ms;">
                     <h3 style="margin:0;font-size:17.5px;color:#ffffff;">${esc(ed.title)}</h3>
                     ${!ed.bullets?.length && ed.sub ? `<p style="margin:5px 0 0;color:#e05a2b;font-size:14.5px;font-weight:500;">${esc(ed.sub)}</p>` : ""}
                     <div class="em-exp-period" style="margin-top:6px;">${esc(ed.meta)}</div>
@@ -276,13 +278,13 @@
             </section>
 
             <!-- Featured Works -->
-            <section id="em-works" class="em-section em-reveal">
-              <h2 class="em-sec-title">Featured Works</h2>
+            <section id="em-works" class="em-section">
+              <h2 class="em-sec-title em-reveal">Featured Works</h2>
               <div class="em-works-grid">
                 ${data.projects
                   .map(
                     (pr, i) => `
-                  <article class="em-work-card em-spot-card em-reveal" style="--delay:${i * 100}ms;">
+                  <article class="em-work-card em-spot-card em-reveal" style="--delay:${i * 80}ms;">
                     <div>
                       <h3>${esc(pr.name)}</h3>
                       <span class="em-work-metric">
@@ -310,14 +312,14 @@
             </section>
 
             <!-- My Skills -->
-            <section id="em-skills" class="em-section em-reveal">
-              <h2 class="em-sec-title center">My Skills</h2>
-              <p class="em-sec-sub">Core stack highlights — switch tabs below to explore full tools &amp; AI stack</p>
+            <section id="em-skills" class="em-section">
+              <h2 class="em-sec-title center em-reveal">My Skills</h2>
+              <p class="em-sec-sub em-reveal">Core stack highlights — switch tabs below to explore full tools &amp; AI stack</p>
               <div class="em-skills-grid">
                 ${data.skillIcons
                   .map(
                     (sk, i) => `
-                  <div class="em-skill-item em-reveal" style="--delay:${i * 35}ms;" title="${esc(sk.category)}">
+                  <div class="em-skill-item em-reveal" style="--delay:${i * 25}ms;" title="${esc(sk.category)}">
                     <div class="em-skill-icon">${skillSvg(sk.id)}</div>
                     <span class="em-skill-label">${esc(sk.label)}</span>
                   </div>
@@ -326,7 +328,7 @@
                   .join("")}
               </div>
 
-              <div class="em-skill-explorer em-reveal" style="--delay:120ms;">
+              <div class="em-skill-explorer em-reveal" style="--delay:80ms;">
                 <div class="em-skill-tabs" id="em-skill-tabs" role="tablist">
                   ${data.skills
                     .map(
@@ -343,13 +345,13 @@
             </section>
 
             <!-- Competitions & Showcases -->
-            <section id="em-blog" class="em-section em-reveal">
-              <h2 class="em-sec-title">Competitions &amp; Showcases</h2>
+            <section id="em-blog" class="em-section">
+              <h2 class="em-sec-title em-reveal">Competitions &amp; Showcases</h2>
               <div class="em-blog-grid">
                 ${data.competitions
                   .map(
                     (w, i) => `
-                  <a class="em-blog-card em-spot-card em-reveal" style="--delay:${i * 90}ms;" href="${w.url}">
+                  <a class="em-blog-card em-spot-card em-reveal" style="--delay:${i * 75}ms;" href="${w.url}">
                     <div class="em-blog-thumb">
                       <span class="em-blog-tag">${esc(w.tag)}</span>
                       <span class="mono" style="font-size:11px;color:rgba(255,255,255,0.45);">&lt;/&gt;</span>
@@ -370,9 +372,9 @@
             </section>
 
             <!-- Contact -->
-            <section id="em-contact" class="em-section em-reveal">
+            <section id="em-contact" class="em-section">
               <div class="em-contact-grid">
-                <div>
+                <div class="em-reveal">
                   <div class="em-contact-badge">${esc(p.initials)}</div>
                   <h2 class="em-sec-title" style="margin-bottom:14px;">Get in touch</h2>
                   <p class="em-about-copy" style="margin-top:0;max-width:42ch;">
@@ -389,7 +391,7 @@
                   </div>
                 </div>
 
-                <form class="em-form-box" id="em-contact-form">
+                <form class="em-form-box em-reveal" style="--delay:90ms;" id="em-contact-form">
                   <div class="em-field">
                     <label for="em-f-name">Name</label>
                     <input id="em-f-name" type="text" placeholder="Your Full Name" required />
@@ -604,18 +606,29 @@
       });
     });
 
-    const reveals = document.querySelectorAll(".em-reveal:not(.is-visible)");
+    // Bi-directional scroll fade: smoothly fades in on screen, fades out when off screen
+    const reveals = document.querySelectorAll(".em-reveal");
     if ("IntersectionObserver" in window && reveals.length) {
       const obs = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
+            const el = entry.target;
             if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              obs.unobserve(entry.target);
+              el.classList.add("is-visible");
+              el.classList.remove("is-above", "is-below");
+            } else {
+              el.classList.remove("is-visible");
+              if (entry.boundingClientRect.top < 0) {
+                el.classList.add("is-above");
+                el.classList.remove("is-below");
+              } else {
+                el.classList.add("is-below");
+                el.classList.remove("is-above");
+              }
             }
           });
         },
-        { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+        { threshold: 0.08, rootMargin: "-4% 0px -4% 0px" }
       );
       reveals.forEach((el) => obs.observe(el));
     } else {
