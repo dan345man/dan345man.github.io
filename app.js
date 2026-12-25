@@ -83,9 +83,16 @@
       <div class="em-progress-bar" id="em-progress" aria-hidden="true"></div>
       <div class="em-ambient-orb orb-a" aria-hidden="true"></div>
       <div class="em-ambient-orb orb-b" aria-hidden="true"></div>
-      <div class="em-cubes-stage" id="em-cubes-stage" aria-hidden="true"></div>
 
       <div class="em-outer">
+        <!-- Edge-anchored 3D isometric cubes floating in place -->
+        <div class="em-cube c1" aria-hidden="true">${cubeSvg(true)}</div>
+        <div class="em-cube c2" aria-hidden="true">${cubeSvg(true)}</div>
+        <div class="em-cube c3" aria-hidden="true">${cubeSvg(true)}</div>
+        <div class="em-cube c4" aria-hidden="true">${cubeSvg(true)}</div>
+        <div class="em-cube c5" aria-hidden="true">${cubeSvg(true)}</div>
+        <div class="em-cube c6" aria-hidden="true">${cubeSvg(false)}</div>
+
         <div class="em-frame">
           <div class="em-sheet">
             <header class="em-nav">
@@ -669,87 +676,7 @@
     });
   }
 
-  /* Autonomous Roaming 3D Floating Cubes (requestAnimationFrame Physics) */
-  function initFloatingCubes() {
-    const stage = document.getElementById("em-cubes-stage");
-    if (!stage) return;
-
-    const specs = [
-      { size: 54, orange: true, x: 0.88, y: 0.12, vx: -0.55, vy: 0.38, rot: 12, vrot: 0.32, opacity: 0.72 },
-      { size: 42, orange: true, x: 0.05, y: 0.34, vx: 0.48, vy: -0.36, rot: -18, vrot: -0.26, opacity: 0.65 },
-      { size: 28, orange: true, x: 0.16, y: 0.78, vx: 0.65, vy: -0.45, rot: 25, vrot: 0.42, opacity: 0.55 },
-      { size: 38, orange: true, x: 0.91, y: 0.62, vx: -0.5, vy: -0.42, rot: -8, vrot: 0.35, opacity: 0.62 },
-      { size: 48, orange: false, x: 0.78, y: 0.86, vx: -0.4, vy: 0.34, rot: 15, vrot: -0.24, opacity: 0.58 },
-      { size: 26, orange: true, x: 0.48, y: 0.08, vx: 0.58, vy: 0.4, rot: 40, vrot: 0.38, opacity: 0.45 },
-      { size: 34, orange: false, x: 0.1, y: 0.88, vx: 0.44, vy: -0.38, rot: -22, vrot: 0.28, opacity: 0.52 },
-      { size: 22, orange: true, x: 0.66, y: 0.44, vx: -0.62, vy: 0.48, rot: 5, vrot: -0.45, opacity: 0.42 },
-    ];
-
-    let vw = window.innerWidth;
-    let vh = window.innerHeight;
-
-    const cubes = specs.map((s) => {
-      const el = document.createElement("div");
-      el.className = "em-cube";
-      const scaledSize = Math.max(18, Math.round(s.size * Math.min(1.15, Math.max(0.6, vw / 1280))));
-      el.style.width = `${scaledSize}px`;
-      el.style.opacity = String(s.opacity);
-      el.innerHTML = cubeSvg(s.orange);
-      stage.appendChild(el);
-      return {
-        el,
-        baseSize: s.size,
-        size: scaledSize,
-        x: s.x * Math.max(200, vw - scaledSize),
-        y: s.y * Math.max(200, vh - scaledSize),
-        vx: s.vx,
-        vy: s.vy,
-        rot: s.rot,
-        vrot: s.vrot,
-        phase: Math.random() * Math.PI * 2,
-      };
-    });
-
-    function onResize() {
-      vw = window.innerWidth;
-      vh = window.innerHeight;
-      const scale = Math.min(1.15, Math.max(0.55, vw / 1280));
-      cubes.forEach((c) => {
-        c.size = Math.max(18, Math.round(c.baseSize * scale));
-        c.el.style.width = `${c.size}px`;
-        c.x = Math.min(c.x, Math.max(0, vw - c.size));
-        c.y = Math.min(c.y, Math.max(0, vh - c.size));
-      });
-    }
-    window.addEventListener("resize", onResize, { passive: true });
-
-    let last = performance.now();
-    function tick(now) {
-      const dt = Math.min(40, now - last) / 16.6667;
-      last = now;
-      for (let i = 0; i < cubes.length; i++) {
-        const c = cubes[i];
-        c.phase += 0.015 * dt;
-        c.x += (c.vx + Math.sin(c.phase) * 0.14) * dt;
-        c.y += (c.vy + Math.cos(c.phase * 0.8) * 0.14) * dt;
-        c.rot += c.vrot * dt;
-
-        const maxX = Math.max(0, vw - c.size);
-        const maxY = Math.max(0, vh - c.size);
-        if (c.x <= 0) { c.x = 0; c.vx = Math.abs(c.vx); }
-        else if (c.x >= maxX) { c.x = maxX; c.vx = -Math.abs(c.vx); }
-        if (c.y <= 0) { c.y = 0; c.vy = Math.abs(c.vy); }
-        else if (c.y >= maxY) { c.y = maxY; c.vy = -Math.abs(c.vy); }
-
-        c.el.style.transform = `translate3d(${c.x.toFixed(1)}px, ${c.y.toFixed(1)}px, 0) rotate(${c.rot.toFixed(1)}deg)`;
-      }
-      requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  }
-
   renderPage();
   renderPrintSheet();
   initInteractions();
-  initFloatingCubes();
 })();

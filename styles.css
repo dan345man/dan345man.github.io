@@ -50,28 +50,71 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   pointer-events: none;
 }
 
-/* Full-Viewport Floating 3D Cubes Stage (Active Autonomous Drift!) */
-.em-cubes-stage {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 5;
-  overflow: hidden;
-}
-
+/* Edge-Anchored 3D Isometric Cubes (Visibly Floating in Place along Frame Edges) */
 .em-cube {
   position: absolute;
-  top: 0;
-  left: 0;
   pointer-events: none;
-  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.48));
+  z-index: 6;
+  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.55));
   will-change: transform;
-  opacity: 0.85;
 }
 .em-cube svg {
   display: block;
   width: 100%;
   height: auto;
+}
+
+.em-cube.c1 {
+  top: clamp(-18px, -1.2vw, -8px);
+  right: clamp(14px, 3vw, 44px);
+  width: clamp(38px, 4.8vw, 66px);
+  animation: emHoverA 4.2s ease-in-out infinite;
+}
+.em-cube.c2 {
+  top: clamp(360px, 46vh, 540px);
+  left: clamp(-14px, -0.8vw, -4px);
+  width: clamp(34px, 4vw, 56px);
+  animation: emHoverB 4.8s ease-in-out infinite -1.3s;
+}
+.em-cube.c3 {
+  top: clamp(415px, 53vh, 610px);
+  left: clamp(28px, 4.5vw, 72px);
+  width: clamp(20px, 2.4vw, 34px);
+  animation: emHoverC 3.8s ease-in-out infinite -2.4s;
+}
+.em-cube.c4 {
+  top: 46%;
+  right: clamp(-14px, -0.8vw, -4px);
+  width: clamp(28px, 3.3vw, 46px);
+  animation: emHoverB 5.1s ease-in-out infinite -0.9s;
+}
+.em-cube.c5 {
+  bottom: clamp(18px, 2.5vw, 38px);
+  right: clamp(44px, 6vw, 90px);
+  width: clamp(28px, 3.4vw, 48px);
+  animation: emHoverA 4.5s ease-in-out infinite -2.1s;
+}
+.em-cube.c6 {
+  bottom: clamp(-14px, -1vw, -6px);
+  right: clamp(6px, 1.2vw, 18px);
+  width: clamp(40px, 5vw, 68px);
+  opacity: 0.94;
+  animation: emHoverC 5.4s ease-in-out infinite -3.2s;
+}
+
+@keyframes emHoverA {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, -18px, 0) rotate(7deg); }
+}
+
+@keyframes emHoverB {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, -20px, 0) rotate(-8deg); }
+}
+
+@keyframes emHoverC {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, -15px, 0) rotate(10deg); }
 }
 
 /* Slow ambient atmospheric ember glows behind frame */
