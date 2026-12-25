@@ -642,36 +642,36 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 
 .em-portrait-card {
   position: relative;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1 / 1;
   width: 100%;
-  max-width: 300px;
+  max-width: 290px;
   background: #1a1717;
-  border-radius: 6px;
+  border-radius: 12px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(224, 90, 43, 0.38);
   box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
   padding: 0;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.3s ease;
 }
 .em-portrait-card:hover {
   transform: translateY(-5px) rotate(-0.8deg);
-  border-color: rgba(224, 90, 43, 0.65);
-  box-shadow: 0 30px 64px rgba(224, 90, 43, 0.18), 0 18px 40px rgba(0, 0, 0, 0.65);
+  border-color: #e05a2b;
+  box-shadow: 0 30px 64px rgba(224, 90, 43, 0.2), 0 18px 40px rgba(0, 0, 0, 0.65);
 }
 
 .em-portrait-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 20%;
+  object-position: center 42%;
   display: block;
-  image-rendering: auto;
-  filter: grayscale(1) contrast(1.04);
+  transform: scale(1.06);
+  filter: contrast(1.05);
   transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
 }
 .em-portrait-card:hover .em-portrait-img {
-  transform: scale(1.04);
-  filter: grayscale(1) contrast(1.1);
+  transform: scale(1.11);
+  filter: contrast(1.1);
 }
 
 .em-about-eyebrow {

@@ -176,8 +176,8 @@
                 <div class="em-portrait-card">
                   <img
                     class="em-portrait-img"
-                    src="${esc(p.portraitImage || "assets/portrait-pixel.jpg")}"
-                    alt="Monochrome pixel-art portrait of ${esc(p.name)}"
+                    src="${esc(p.portraitImage || "assets/avatar.jpg")}"
+                    alt="${esc(p.name)} avatar"
                   />
                 </div>
 
