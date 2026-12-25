@@ -112,7 +112,7 @@ const RESUME_DATA = {
       tag: "Security & Serverless",
       ctaLabel: "In Development",
       description:
-        "Currently building a secure serverless platform for messaging and payments — engineered for private communications, secure data handling, and reliable serverless transaction workflows.",
+        "Currently building a secure serverless platform for messaging and payments.",
       stack: ["TypeScript", "Serverless", "SQLite", "Secure Data Handling"],
       repoUrl: "#em-contact",
       liveUrl: "#em-contact",
@@ -124,7 +124,7 @@ const RESUME_DATA = {
       tag: "2D Pixel Game",
       ctaLabel: "View Repo",
       description:
-        "Retro pixel-art action game engineered with clean game-loop state architecture, responsive controls, and modular entity mechanics.",
+        "A retro 2D pixel-art action game built with JavaScript.",
       stack: ["JavaScript", "Game Logic", "GitHub"],
       repoUrl: "https://github.com/dan345man/Pixel-Knight",
       liveUrl: "https://github.com/dan345man/Pixel-Knight",
