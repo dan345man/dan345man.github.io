@@ -174,14 +174,11 @@
             <section id="em-about" class="em-section em-reveal">
               <div class="em-about-grid">
                 <div class="em-portrait-card">
-                  <div class="em-portrait-avatar">
-                    <svg width="160" height="190" viewBox="0 0 160 190" fill="none" aria-hidden="true">
-                      <circle cx="80" cy="64" r="34" fill="#232020"/>
-                      <path d="M22 185c4-42 26-66 58-66s54 24 58 66" fill="#181515"/>
-                      <rect x="44" y="138" width="72" height="44" rx="5" fill="#2c2828" stroke="#e05a2b" stroke-width="2"/>
-                    </svg>
-                  </div>
-                  <span class="em-portrait-tag">${esc(p.name)}</span>
+                  <img
+                    class="em-portrait-img"
+                    src="${esc(p.portraitImage || "assets/portrait-bw.jpg")}"
+                    alt="Black and white portrait of ${esc(p.name)}"
+                  />
                 </div>
 
                 <div>
