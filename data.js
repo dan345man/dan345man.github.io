@@ -119,7 +119,7 @@ const RESUME_DATA = {
     },
     {
       name: "Pixel-Knight",
-      year: "2025",
+      year: "2026",
       metric: "Open Source",
       tag: "2D Pixel Game",
       ctaLabel: "View Repo",
