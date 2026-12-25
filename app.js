@@ -378,13 +378,12 @@
                   <div class="em-contact-badge">${esc(p.initials)}</div>
                   <h2 class="em-sec-title" style="margin-bottom:14px;">Get in touch</h2>
                   <p class="em-about-copy" style="margin-top:0;max-width:42ch;">
-                    Open to Back-End Developer, AI Trainer, Data Evaluation, and technical engineering opportunities. Reach out via email, phone, or the message box.
+                    Open to Back-End Developer, AI Trainer, Data Evaluation, and technical engineering opportunities. Reach out via email, Discord, or the message box.
                   </p>
                   <div class="em-contact-info">
                     <div><strong>Username:</strong> <span class="mono" style="color:#f5f2f0;">${esc(p.username || "LarpKing")}</span></div>
                     <div><strong>Discord:</strong> <button type="button" data-action="copy-discord" style="color:#e05a2b;text-decoration:underline;">${esc(p.discord || "@serienen")}</button></div>
                     <div><strong>Email:</strong> <button type="button" data-action="copy-email" style="color:#e05a2b;text-decoration:underline;">${esc(p.email)}</button></div>
-                    <div><strong>Phone:</strong> ${esc(p.phone)}</div>
                     <div><strong>GitHub:</strong> <a href="https://github.com/dan345man" target="_blank" rel="noopener noreferrer" style="color:#e05a2b;text-decoration:underline;">github.com/dan345man ↗</a></div>
                     <div><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/danligozo/" target="_blank" rel="noopener noreferrer" style="color:#e05a2b;text-decoration:underline;">linkedin.com/in/danligozo ↗</a></div>
                     <div><strong>Location:</strong> ${esc(p.location)}</div>
@@ -428,7 +427,6 @@
     const p = data.profile;
     const contactItems = [
       p.email,
-      p.phone,
       p.location,
       ...p.links.filter((l) => l.url).map((l) => l.url.replace(/^https?:\/\//, "")),
     ];

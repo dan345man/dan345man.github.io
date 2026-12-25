@@ -21,11 +21,10 @@ const RESUME_DATA = {
     aboutHeadlineAfter: "reliable back-end & AI systems",
     summary:
       "Analytical Mechanical Engineering sophomore at the University of the Philippines Diliman and graduate of Philippine Science High School – Bicol Region Campus (Batch 2025). Combining strong engineering fundamentals with back-end and AI skills across Python, Java, TypeScript, Express.js, SQLite, Docker, Google Cloud (GCP), PyTorch, and LLM APIs/Ollama — plus secure data evaluation experience from a Philippine Space Agency (PhilSA) internship.",
-    location: "Katipunan, Quezon City, Philippines",
+    location: "Philippines",
     timezone: "Asia/Manila",
     availability: "Open to Back-End Dev, AI Trainer & Technical Roles",
     email: "gozodanli095@gmail.com",
-    phone: "09274315595",
     website: "dan345man.github.io",
     lastUpdated: "Dec 2026",
     heroImage: "assets/hero-dev.jpg",
@@ -47,7 +46,7 @@ const RESUME_DATA = {
   experience: [
     {
       period: "2023 — PRESENT",
-      location: "Quezon City / Remote",
+      location: "Philippines / Remote",
       role: "Independent Tech Specialist",
       company: "Freelance",
       companyUrl: "#em-contact",
