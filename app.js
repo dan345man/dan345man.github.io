@@ -173,20 +173,12 @@
             <!-- About Me -->
             <section id="em-about" class="em-section em-reveal">
               <div class="em-about-grid">
-                <div class="em-portrait-card em-monogram-card">
-                  <div class="em-mono-grid" aria-hidden="true"></div>
-                  <div class="em-mono-top mono">
-                    <span>// PROFILE</span>
-                    <span class="em-pulse-dot" aria-hidden="true"></span>
-                  </div>
-                  <div class="em-mono-center">
-                    <div class="em-mono-initials">${esc(p.initials)}</div>
-                    <div class="em-mono-handle mono">@${esc(p.handle)}</div>
-                  </div>
-                  <div class="em-mono-foot mono">
-                    <div>ROLE: Back-End Dev</div>
-                    <div>LOC: Quezon City, PH</div>
-                  </div>
+                <div class="em-portrait-card">
+                  <img
+                    class="em-portrait-img"
+                    src="${esc(p.portraitImage || "assets/portrait-pixel.jpg")}"
+                    alt="Monochrome pixel-art portrait of ${esc(p.name)}"
+                  />
                 </div>
 
                 <div>
