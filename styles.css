@@ -659,18 +659,71 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   box-shadow: 0 30px 64px rgba(224, 90, 43, 0.18), 0 18px 40px rgba(0, 0, 0, 0.65);
 }
 
-.em-portrait-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 20%;
-  display: block;
-  filter: grayscale(1) contrast(1.06);
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+.em-monogram-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22px;
+  background:
+    radial-gradient(circle at 75% 22%, rgba(224, 90, 43, 0.22), transparent 58%),
+    linear-gradient(160deg, #242020 0%, #151212 100%);
+  border: 1px solid rgba(224, 90, 43, 0.42);
 }
-.em-portrait-card:hover .em-portrait-img {
-  transform: scale(1.035);
-  filter: grayscale(1) contrast(1.12);
+
+.em-mono-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+
+.em-mono-top,
+.em-mono-center,
+.em-mono-foot {
+  position: relative;
+  z-index: 2;
+}
+
+.em-mono-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #e05a2b;
+  letter-spacing: 0.08em;
+}
+
+.em-mono-center {
+  text-align: center;
+}
+
+.em-mono-initials {
+  font-family: var(--font-display);
+  font-size: clamp(64px, 7vw, 88px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: #ffffff;
+  text-shadow: 0 12px 30px rgba(224, 90, 43, 0.25);
+}
+
+.em-mono-handle {
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: #a8a29e;
+}
+
+.em-mono-foot {
+  font-size: 11px;
+  color: #9e9692;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
 }
 
 .em-about-eyebrow {

@@ -27,7 +27,6 @@ const RESUME_DATA = {
     website: "dan345man.github.io",
     lastUpdated: "Dec 2026",
     heroImage: "assets/hero-dev.jpg",
-    portraitImage: "assets/portrait-bw.jpg",
     stats: [
       { value: "UP Diliman", label: "BS Mech Eng" },
       { value: "Batch 2025", label: "Philippine Science High School – Bicol Region Campus" },
