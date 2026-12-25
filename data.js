@@ -106,13 +106,13 @@ const RESUME_DATA = {
       liveUrl: "https://p01--simulate-backend--gqjrhcmf4zb9.code.run",
     },
     {
-      name: "Anonymous Serverless Comms & Pay",
+      name: "Secure Serverless Messaging & Payments",
       year: "2026",
       metric: "In Progress",
-      tag: "Privacy & Serverless",
+      tag: "Security & Serverless",
       ctaLabel: "In Development",
       description:
-        "Currently building an anonymous, serverless closed communications and payment system designed for private isolated messaging, secure data handling, and fault-tolerant serverless transaction workflows.",
+        "Currently building a secure serverless platform for messaging and payments — engineered for private communications, secure data handling, and reliable serverless transaction workflows.",
       stack: ["TypeScript", "Serverless", "SQLite", "Secure Data Handling"],
       repoUrl: "#em-contact",
       liveUrl: "#em-contact",
