@@ -106,7 +106,7 @@ const RESUME_DATA = {
         "An interactive 2D backend builder game and live simulator where you wire, stress-test, and debug backend pipelines — built with Express.js, TypeScript, SQLite (WASM), and Docker.",
       stack: ["TypeScript", "Express.js", "SQLite", "Docker"],
       repoUrl: "https://github.com/dan345man/Simulate-Backend",
-      liveUrl: "https://p01--simulate-backend--gqjrhcmf4zb9.code.run",
+      liveUrl: "https://app--bitroute--gqjrhcmf4zb9.code.run",
     },
     {
       name: "Secure Serverless Messaging & Payments",
