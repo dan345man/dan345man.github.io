@@ -5,7 +5,9 @@
 
 const RESUME_DATA = {
   profile: {
-    handle: "dan345man",
+    handle: "LarpKing",
+    username: "LarpKing",
+    discord: "@serienen",
     brandLeft: "Dan",
     brandRight: "Gozo",
     name: "Dan Li T. Gozo",
@@ -27,7 +29,7 @@ const RESUME_DATA = {
     website: "dan345man.github.io",
     lastUpdated: "Dec 2026",
     heroImage: "assets/hero-dev.jpg",
-    portraitImage: "assets/avatar.jpg",
+    portraitImage: "assets/avatar.jpg?v=2",
     stats: [
       { value: "UP Diliman", label: "BS Mech Eng" },
       { value: "Batch 2025", label: "Philippine Science High School – Bicol Region Campus" },
@@ -38,6 +40,7 @@ const RESUME_DATA = {
       { label: "gozodanli095@gmail.com", shortLabel: "Email", type: "email", value: "gozodanli095@gmail.com" },
       { label: "GitHub", shortLabel: "GitHub", type: "github", url: "https://github.com/dan345man" },
       { label: "LinkedIn", shortLabel: "LinkedIn", type: "linkedin", url: "https://www.linkedin.com/in/danligozo/" },
+      { label: "Discord (@serienen)", shortLabel: "Discord", type: "discord", value: "@serienen" },
     ],
   },
 

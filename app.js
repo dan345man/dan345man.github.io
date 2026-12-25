@@ -29,16 +29,24 @@
     toastTimer = setTimeout(() => el.classList.remove("visible"), 2200);
   }
 
-  function copyEmail() {
-    const email = data.profile.email;
+  function copyText(text, label) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(email).then(
-        () => showToast(`Copied ${email}`),
-        () => showToast(`Email: ${email}`)
+      navigator.clipboard.writeText(text).then(
+        () => showToast(`Copied ${label || text}`),
+        () => showToast(`${label || text}`)
       );
     } else {
-      showToast(`Email: ${email}`);
+      showToast(`${label || text}`);
     }
+  }
+
+  function copyEmail() {
+    copyText(data.profile.email, data.profile.email);
+  }
+
+  function copyDiscord() {
+    const handle = data.profile.discord || "@serienen";
+    copyText(handle, `Discord: ${handle}`);
   }
 
   function cubeSvg(orange = true) {
@@ -77,6 +85,7 @@
       github: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>`,
       linkedin: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>`,
       email: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`,
+      discord: `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.27 5.33A17.2 17.2 0 0 0 14.95 4c-.19.33-.4.78-.55 1.14a16 16 0 0 0-4.8 0C9.45 4.78 9.23 4.33 9.04 4a17.2 17.2 0 0 0-4.32 1.33C2 9.42 1.26 13.4 1.63 17.32a17.4 17.4 0 0 0 5.3 2.68c.43-.58.81-1.2 1.14-1.85a11.3 11.3 0 0 1-1.8-.86c.15-.11.3-.22.44-.34a12.3 12.3 0 0 0 10.58 0c.14.12.29.23.44.34-.57.34-1.18.63-1.8.86.33.65.71 1.27 1.14 1.85a17.3 17.3 0 0 0 5.3-2.68c.44-4.54-.75-8.48-3.1-11.99ZM8.68 14.9c-1.03 0-1.88-.95-1.88-2.12s.83-2.12 1.88-2.12c1.05 0 1.9.95 1.88 2.12 0 1.17-.83 2.12-1.88 2.12Zm6.64 0c-1.03 0-1.88-.95-1.88-2.12s.83-2.12 1.88-2.12c1.05 0 1.9.95 1.88 2.12 0 1.17-.83 2.12-1.88 2.12Z"/></svg>`,
     };
 
     root.innerHTML = `
@@ -134,6 +143,8 @@
                     .map((l) =>
                       l.type === "email"
                         ? `<button type="button" title="${esc(l.label)}" data-action="copy-email">${socialSvgs.email}</button>`
+                        : l.type === "discord"
+                        ? `<button type="button" title="${esc(l.label)}" data-action="copy-discord">${socialSvgs.discord}</button>`
                         : `<a href="${l.url}" target="_blank" rel="noopener noreferrer" title="${esc(l.label)}">${socialSvgs[l.type] || socialSvgs.github}</a>`
                     )
                     .join("")}
@@ -146,7 +157,7 @@
                   <span class="em-pulse-dot" aria-hidden="true"></span>
                   <span>${esc(p.availability)}</span>
                 </div>
-                <div class="em-hello">Hello</div>
+                <div class="em-hello">Hello · <span class="mono" style="color:#e05a2b;">${esc(p.username || "LarpKing")}</span></div>
                 <h1 class="em-hero-title">I&rsquo;m <strong>${esc(p.name)}</strong></h1>
                 <p class="em-hero-sub">${esc(p.heroSubtitle)}</p>
                 <div class="em-cta-row">
@@ -173,12 +184,24 @@
             <!-- About Me -->
             <section id="em-about" class="em-section em-reveal">
               <div class="em-about-grid">
-                <div class="em-portrait-card">
-                  <img
-                    class="em-portrait-img"
-                    src="${esc(p.portraitImage || "assets/avatar.jpg")}"
-                    alt="${esc(p.name)} avatar"
-                  />
+                <div class="em-avatar-col">
+                  <div class="em-portrait-card">
+                    <img
+                      class="em-portrait-img"
+                      src="${esc(p.portraitImage || "assets/avatar.jpg")}"
+                      alt="${esc(p.username || "LarpKing")} cartoon avatar"
+                    />
+                  </div>
+                  <div class="em-discord-badge">
+                    <div class="em-discord-user">
+                      <span class="em-pulse-dot" aria-hidden="true"></span>
+                      <strong>${esc(p.username || "LarpKing")}</strong>
+                    </div>
+                    <button type="button" class="em-discord-pill mono" data-action="copy-discord" title="Click to copy Discord handle">
+                      ${socialSvgs.discord}
+                      <span>${esc(p.discord || "@serienen")}</span>
+                    </button>
+                  </div>
                 </div>
 
                 <div>
@@ -356,6 +379,8 @@
                     Open to Back-End Developer, AI Trainer, Data Evaluation, and technical engineering opportunities. Reach out via email, phone, or the message box.
                   </p>
                   <div class="em-contact-info">
+                    <div><strong>Username:</strong> <span class="mono" style="color:#f5f2f0;">${esc(p.username || "LarpKing")}</span></div>
+                    <div><strong>Discord:</strong> <button type="button" data-action="copy-discord" style="color:#e05a2b;text-decoration:underline;">${esc(p.discord || "@serienen")}</button></div>
                     <div><strong>Email:</strong> <button type="button" data-action="copy-email" style="color:#e05a2b;text-decoration:underline;">${esc(p.email)}</button></div>
                     <div><strong>Phone:</strong> ${esc(p.phone)}</div>
                     <div><strong>GitHub:</strong> <a href="https://github.com/dan345man" target="_blank" rel="noopener noreferrer" style="color:#e05a2b;text-decoration:underline;">github.com/dan345man ↗</a></div>
@@ -479,6 +504,7 @@
       { label: "Jump to My Skills", category: "Navigate", action: () => scrollTo("em-skills") },
       { label: "Jump to Contact", category: "Navigate", action: () => scrollTo("em-contact") },
       { label: `Copy Email (${data.profile.email})`, category: "Action", action: copyEmail },
+      { label: `Copy Discord (${data.profile.discord || "@serienen"})`, category: "Action", action: copyDiscord },
       { label: "Print / Save ATS-Friendly PDF Resume", category: "Action", action: () => window.print() },
       { label: "Open BitRoute Live Demo", category: "Project", action: () => window.open(data.projects[0].liveUrl, "_blank", "noopener,noreferrer") },
       ...data.profile.links
@@ -626,6 +652,7 @@
       if (!actEl) return;
       const act = actEl.dataset.action;
       if (act === "copy-email") copyEmail();
+      else if (act === "copy-discord") copyDiscord();
       else if (act === "print") window.print();
       else if (act === "open-cmd") openCmdPalette();
     });

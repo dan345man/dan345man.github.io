@@ -640,6 +640,53 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   align-items: center;
 }
 
+.em-avatar-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 290px;
+}
+
+.em-discord-badge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #171414;
+  border: 1px solid rgba(224, 90, 43, 0.34);
+}
+
+.em-discord-user {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  color: #ffffff;
+}
+
+.em-discord-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(224, 90, 43, 0.14);
+  border: 1px solid rgba(224, 90, 43, 0.35);
+  color: #f7a688;
+  font-size: 11.5px;
+  transition: all 0.18s ease;
+}
+.em-discord-pill:hover {
+  background: #e05a2b;
+  border-color: #e05a2b;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
 .em-portrait-card {
   position: relative;
   aspect-ratio: 1 / 1;
@@ -663,15 +710,12 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 42%;
+  object-position: center center;
   display: block;
-  transform: scale(1.06);
-  filter: contrast(1.05);
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .em-portrait-card:hover .em-portrait-img {
-  transform: scale(1.11);
-  filter: contrast(1.1);
+  transform: scale(1.05);
 }
 
 .em-about-eyebrow {
@@ -1070,8 +1114,9 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
     grid-template-columns: 1fr;
     justify-items: start;
   }
+  .em-avatar-col,
   .em-portrait-card {
-    max-width: 240px;
+    max-width: 250px;
   }
   .em-contact-grid {
     grid-template-columns: 1fr;
